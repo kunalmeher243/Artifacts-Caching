@@ -13,7 +13,7 @@ jobs:
         uses: actions/checkout@v4.4.0
 
       - name: setup Node JS
-        uses: actions/setup-node@4.2.0
+        uses: actions/setup-node@6.5.0
         with:
           node-version: 22.x
           cache: 'npm'
@@ -25,8 +25,8 @@ jobs:
       - name: Build Next JS App
         run: npm run build
 
-      - name: Upload Bild on Artifacts
-        uses: actions/upload-artifact@4.6.0
+      - name: Upload Build on Artifacts
+        uses: actions/upload-artifact@1.4
         with:
           name: nextjs-build
           path: out/
