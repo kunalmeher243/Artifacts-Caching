@@ -10,23 +10,23 @@ jobs:
 
     steps:
       - name: Checkout Repos
-        uses: actions/checkout@v4.4.0
+        uses: actions/checkout@v4
 
       - name: setup Node JS
-        uses: actions/setup-node@6.5.0
+        uses: actions/setup-node@v4
         with:
           node-version: 22.x
           cache: 'npm'
 
       - name: Install Dependencies
-        run: npm intall
+        run: npm install
 
 
       - name: Build Next JS App
         run: npm run build
 
       - name: Upload Build on Artifacts
-        uses: actions/upload-artifact@1.4
+        uses: actions/upload-artifact@v4
         with:
           name: nextjs-build
-          path: out/
+          path: .next/
